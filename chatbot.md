@@ -55,7 +55,7 @@ Meta pide que ya seas Solution Partner o Tech Provider, sepas usar la Cloud API,
 ### Hoja de ruta
 
 1. **Papeleo** (empieza ya, es lo que más tarda)
-   - Cambia el nombre del portfolio a Crisopa (o al nombre de la nueva empresa de chatbots) y rellena los datos fiscales.
+   - Cambia el nombre del portfolio a Cardan y rellena los datos fiscales de CRISOPA SOFTWARE, SLU, que es la titular de la marca. La web y la política de privacidad que pide Meta están en cardan.dev.
    - Verifica el negocio.
    - Date de alta como Tech Provider y pasa la revisión de la app para los permisos `whatsapp_business_management` y `whatsapp_business_messaging`. Te pedirán un vídeo de demo del flujo.
    - Configura Embedded Signup con la opción de coexistence.

@@ -1,0 +1,291 @@
+:root {
+  --tinta: #1c2b33;
+  --tinta-suave: #43545d;
+  --tinta-tenue: #566770;
+  --fondo: #ffffff;
+  --fondo-alto: #ffffff;
+  --acero: #e9edef;
+  --linea: #cfd7db;
+  --acento: #1238a8;
+  --acento-fuerte: #0c2878;
+  --acento-fondo: #e4eaf8;
+  --acento-claro: #7f9bff;
+  --foco: var(--acento);
+  --logo-letras: #1c2b33;
+  --logo-eje: #1238a8;
+
+  --fuente-texto: var(--fuente-archivo), Arial, sans-serif;
+  --fuente-titulos: var(--fuente-texto);
+
+  --radio: 4px;
+  --ancho: 1160px;
+  --ancho-lectura: 720px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente-texto);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  font-stretch: 110%;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--acento);
+}
+
+a:hover {
+  color: var(--acento-fuerte);
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Botones */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radio);
+  background: var(--acento);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.boton:hover {
+  background: var(--acento-fuerte);
+  color: #fff;
+}
+
+.boton--secundario {
+  background: transparent;
+  color: var(--tinta);
+  border: 1px solid var(--tinta-tenue);
+}
+
+.boton--secundario:hover {
+  background: var(--fondo-alto);
+  color: var(--tinta);
+}
+
+/* Cabecera */
+
+.site-header {
+  border-bottom: 1px solid var(--linea);
+  background: var(--fondo);
+}
+
+.site-header__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.marca__logo {
+  display: block;
+  width: auto;
+  height: 28px;
+}
+
+.site-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--tinta-suave);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.site-nav a:hover {
+  color: var(--tinta);
+}
+
+/* Pie */
+
+.site-footer {
+  margin-top: 96px;
+  padding: 56px 0 48px;
+  background: var(--tinta);
+  color: #c3ced3;
+  font-size: 15px;
+  --logo-letras: #ffffff;
+  --logo-eje: var(--acento-claro);
+  --foco: var(--acento-claro);
+}
+
+.site-footer__marca {
+  flex-basis: 100%;
+  margin-bottom: 16px;
+}
+
+.site-footer__marca p {
+  margin: 14px 0 0;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.site-footer__fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+.site-footer__titular {
+  margin: 0;
+}
+
+.site-footer__titular a,
+.site-footer__legal a {
+  color: #c3ced3;
+}
+
+.site-footer a:hover {
+  color: #ffffff;
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+/* Páginas legales */
+
+.legal {
+  max-width: var(--ancho-lectura);
+  padding-top: 56px;
+}
+
+.legal__cabecera h1 {
+  font-size: 40px;
+  margin: 0 0 8px;
+}
+
+.legal__fecha {
+  margin: 0 0 40px;
+  color: var(--tinta-tenue);
+  font-size: 15px;
+}
+
+.legal__cuerpo h2 {
+  font-size: 24px;
+  margin: 44px 0 12px;
+}
+
+.legal__cuerpo h3 {
+  font-size: 19px;
+  margin: 28px 0 8px;
+}
+
+.legal__cuerpo p,
+.legal__cuerpo li {
+  color: var(--tinta-suave);
+}
+
+.legal__cuerpo ul,
+.legal__cuerpo ol {
+  padding-left: 22px;
+}
+
+.legal__cuerpo li + li {
+  margin-top: 6px;
+}
+
+.legal__cuerpo strong {
+  color: var(--tinta);
+}
+
+.legal__cuerpo table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 15px;
+}
+
+.legal__cuerpo th,
+.legal__cuerpo td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.legal__cuerpo th {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.legal__cuerpo .lead {
+  font-size: 18px;
+  color: var(--tinta);
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  .legal__cabecera h1 {
+    font-size: 32px;
+  }
+
+  .legal__cuerpo table {
+    display: block;
+    overflow-x: auto;
+  }
+}
