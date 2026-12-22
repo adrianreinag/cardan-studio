@@ -1,7 +1,7 @@
 /* Noche: escribe la clienta. Mañana: confirma Lola. */
 
 .noche {
-  padding: clamp(48px, 6vw, 96px) 0 clamp(56px, 7vw, 112px);
+  padding: calc(80px + clamp(32px, 4vw, 64px)) 0 clamp(56px, 7vw, 112px);
   background: var(--tinta);
   color: #fff;
   --foco: var(--acento-claro);
@@ -48,64 +48,11 @@
   font-size: 16px;
 }
 
-/* Conversación */
-
-.chat {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 18px;
-  line-height: 1.4;
-}
-
-.chat p {
-  margin: 0;
-}
-
-.chat .chatNombre {
-  margin-bottom: 8px;
-  color: var(--tinta-inversa);
-  font-size: 16px;
-}
-
-.chatNombre strong {
+.movil {
   display: block;
-  color: #fff;
-  font-size: 19px;
-}
-
-.cliente,
-.asistente {
-  max-width: 86%;
-  padding: 12px 16px;
-}
-
-.cliente {
-  align-self: flex-start;
-  border-radius: 18px 18px 18px 4px;
-  background: var(--linea-inversa);
-}
-
-.asistente {
-  align-self: flex-end;
-  border-radius: 18px 18px 4px 18px;
-  background: #fff;
-  color: var(--tinta);
-}
-
-.chat time {
-  display: block;
-  margin-top: 4px;
-  font-size: 13px;
-  text-align: right;
-}
-
-.cliente time {
-  color: var(--tinta-inversa);
-}
-
-.asistente time {
-  color: var(--tinta-tenue);
+  justify-self: center;
+  width: min(100%, 620px);
+  height: auto;
 }
 
 /* Secciones */

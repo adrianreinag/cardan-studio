@@ -1,55 +1,42 @@
-.hero {
-  padding-top: clamp(40px, 5vw, 80px);
-  padding-bottom: clamp(40px, 4vw, 64px);
-}
-
-.titular {
-  margin: 0;
-  font-size: var(--t-portada);
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-}
-
-.presentacion {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px 48px;
-  margin-top: clamp(24px, 3vw, 44px);
-}
-
-.presentacion p {
-  max-width: 54ch;
-  margin: 0;
-  color: var(--tinta-suave);
-  font-size: clamp(18px, 1.5vw, 21px);
-  line-height: 1.5;
-}
-
 /* Consultoría */
 
 .consultoria {
-  display: grid;
-  gap: 48px 80px;
+  position: relative;
+  overflow: hidden;
+  background: var(--acero);
+}
+
+.consultoriaTexto {
+  position: relative;
+  z-index: 1;
   padding-top: var(--aire);
-  padding-bottom: var(--aire);
 }
 
-.consultoriaIntro h2 {
+.consultoria h2 {
   margin: 0 0 20px;
-  font-size: var(--t-seccion);
+  font-size: clamp(38px, 5.4vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
-.consultoriaIntro h2 span {
+.consultoria h2 span {
   display: inline-block;
 }
 
-.consultoriaIntro p {
+.consultoriaTexto > p {
   max-width: 42ch;
-  margin: 0;
+  margin: 0 0 clamp(32px, 4vw, 56px);
   color: var(--tinta-suave);
   font-size: 19px;
+}
+
+/* La sombra del render sigue hasta el borde de la ventana. */
+.torre {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%);
+  mask-image: linear-gradient(90deg, transparent, #000 14%);
 }
 
 .pasos {
@@ -63,7 +50,7 @@
   display: grid;
   grid-template-columns: 56px 1fr;
   padding: 28px 0;
-  border-top: 1px solid var(--linea);
+  border-top: 1px solid var(--tinta-tenue);
   counter-increment: paso;
 }
 
@@ -92,7 +79,7 @@
 
 .producto {
   display: block;
-  padding: var(--aire) 0;
+  overflow: hidden;
   background: var(--acento);
   color: #fff;
   text-decoration: none;
@@ -111,7 +98,7 @@
 
 .productoFila {
   display: grid;
-  gap: 56px 80px;
+  gap: 48px 40px;
   align-items: center;
 }
 
@@ -119,6 +106,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  padding-top: var(--aire);
 }
 
 .productoNombre {
@@ -150,35 +138,17 @@
   font-weight: 600;
 }
 
-.chat {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 19px;
-  line-height: 1.4;
+.movil {
+  display: block;
+  justify-self: center;
+  width: min(100%, 420px);
+  height: auto;
+  margin-bottom: -28%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.recibido,
-.enviado {
-  max-width: 88%;
-  padding: 14px 18px;
-}
-
-.recibido {
-  align-self: flex-start;
-  border-radius: 18px 18px 18px 4px;
-  background: var(--acento-fuerte);
-}
-
-.producto:hover .recibido {
-  background: var(--acento);
-}
-
-.enviado {
-  align-self: flex-end;
-  border-radius: 18px 18px 4px 18px;
-  background: #fff;
-  color: var(--tinta);
+.producto:hover .movil {
+  transform: translateY(-20px);
 }
 
 /* Cuándo decimos que no */
@@ -207,15 +177,46 @@
 }
 
 @media (min-width: 900px) {
-  .consultoria {
-    grid-template-columns: 5fr 6fr;
+  .consultoriaTexto {
+    padding-bottom: var(--aire);
+  }
+
+  .consultoriaTexto > p,
+  .pasos {
+    width: 50%;
+  }
+
+  .torre {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 100%;
+    max-width: 52vw;
+    object-fit: cover;
+    object-position: left bottom;
   }
 
   .productoFila {
-    grid-template-columns: 7fr 5fr;
+    grid-template-columns: 6fr 5fr;
+  }
+
+  .productoTexto {
+    padding-bottom: var(--aire);
+  }
+
+  .movil {
+    width: min(108%, 640px);
+    margin: 72px 0 -24%;
   }
 
   .noes ul {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movil {
+    transition: none;
   }
 }

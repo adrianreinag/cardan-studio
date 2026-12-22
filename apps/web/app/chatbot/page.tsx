@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Contacto } from "../../components/Contacto";
 import { Solicitud } from "../../components/Solicitud";
@@ -87,7 +88,7 @@ const PREGUNTAS = [
 export default function ChatbotPage() {
   return (
     <>
-      <section className={styles.noche}>
+      <section className={styles.noche} data-cabecera="oscura">
         <div className={`contenedor ${styles.nocheFila}`}>
           <div>
             <h1 className={styles.titular}>
@@ -107,35 +108,15 @@ export default function ChatbotPage() {
             </p>
           </div>
 
-          <div
-            role="img"
-            aria-label="Ejemplo de conversación: una clienta pide cita para el sábado a las 23:40 y el asistente de la peluquería le ofrece horas libres y deja la cita pendiente de confirmar."
-          >
-            <div className={styles.chat} aria-hidden="true">
-              <p className={styles.chatNombre}>
-                <strong>Peluquería Lola</strong>
-                Responde el asistente
-              </p>
-              <p className={styles.cliente}>
-                Hola! Tenéis hueco para corte y color el sábado?
-                <time>23:40</time>
-              </p>
-              <p className={styles.asistente}>
-                Hola, Marta. El sábado tenemos libre a las 10:00, a las 12:30 y a
-                las 17:00. ¿Cuál te viene mejor?
-                <time>23:40</time>
-              </p>
-              <p className={styles.cliente}>
-                A las 12:30
-                <time>23:41</time>
-              </p>
-              <p className={styles.asistente}>
-                Anotado: corte y color, sábado a las 12:30. Lola te confirma en
-                cuanto abra.
-                <time>23:41</time>
-              </p>
-            </div>
-          </div>
+          <Image
+            className={styles.movil}
+            src="/imagenes/movil.webp"
+            width={1131}
+            height={1538}
+            sizes="(min-width: 900px) 42vw, 90vw"
+            preload
+            alt="Ejemplo de conversación en el móvil: una clienta pide cita para el sábado a las 23:40, el asistente de la peluquería le ofrece horas libres y deja la cita pendiente de confirmar."
+          />
         </div>
       </section>
 

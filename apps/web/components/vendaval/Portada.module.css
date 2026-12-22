@@ -1,0 +1,125 @@
+.portada {
+  height: 230vh;
+  background: var(--tinta);
+  color: #fff;
+  --foco: var(--acento-claro);
+}
+
+.fija {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.lienzo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.lienzo[data-listo] {
+  opacity: 1;
+}
+
+/* Alguna hoja suelta cruza por detrás del texto: que no estorbe al leer. */
+.fija::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 40%;
+  background:
+    linear-gradient(rgb(28 43 51 / 0.85) 40px, transparent 150px),
+    linear-gradient(90deg, rgb(28 43 51 / 0.8) 40%, transparent 78%);
+  mask-image: linear-gradient(#000 75%, transparent);
+  pointer-events: none;
+}
+
+/* Los textos no paran el puntero: el papel de debajo responde. */
+.textos {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  padding-top: clamp(104px, 15vh, 156px);
+  pointer-events: none;
+}
+
+.textos a {
+  pointer-events: auto;
+}
+
+.primero,
+.segundo {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.45s ease,
+    visibility 0.45s;
+}
+
+.primero h1 {
+  max-width: 11.5em;
+}
+
+.primero h1,
+.segundo {
+  margin: 0;
+  font-size: clamp(42px, min(6.1vw, 11.5vh), 104px);
+  font-stretch: 110%;
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.segundo {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.portada[data-en-orden] .primero {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.portada[data-en-orden] .segundo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.presentacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 56px;
+  margin-top: clamp(20px, 3.4vh, 40px);
+}
+
+.presentacion p {
+  max-width: 54ch;
+  margin: 0;
+  color: #dfe6e9;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada {
+    height: auto;
+  }
+
+  .fija {
+    position: relative;
+  }
+
+  .segundo {
+    display: none;
+  }
+
+  .lienzo {
+    transition: none;
+  }
+}

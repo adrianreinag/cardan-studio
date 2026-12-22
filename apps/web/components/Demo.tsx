@@ -1,20 +1,15 @@
 "use client";
 
-import { Reenie_Beanie } from "next/font/google";
 import {
+  useEffect,
   useRef,
   useState,
   type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+import { boli } from "../lib/fuentes";
 import styles from "./Demo.module.css";
-
-const boli = Reenie_Beanie({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--fuente-boli",
-});
 
 /** El turno marca cuándo se subraya un dato y cuándo aparece su fila. */
 const turno = (n: number) => ({ "--turno": n }) as CSSProperties;
@@ -175,6 +170,23 @@ export function Demo() {
   const [activo, setActivo] = useState(0);
   const botones = useRef<(HTMLButtonElement | null)[]>([]);
   const caso = CASOS[activo]!;
+  const seccion = useRef<HTMLElement>(null);
+
+  // El subrayado espera a que el ejemplo esté en pantalla.
+  useEffect(() => {
+    const el = seccion.current!;
+    const vista = new IntersectionObserver(
+      ([e]) => {
+        if (!e!.isIntersecting) return;
+        el.removeAttribute("data-espera");
+        vista.disconnect();
+      },
+      { rootMargin: "0px 0px -45% 0px" },
+    );
+    el.setAttribute("data-espera", "");
+    vista.observe(el);
+    return () => vista.disconnect();
+  }, []);
 
   function alPulsarTecla(e: KeyboardEvent) {
     const paso = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -187,6 +199,7 @@ export function Demo() {
 
   return (
     <section
+      ref={seccion}
       className={`${styles.demo} ${boli.variable}`}
       aria-label="Ejemplos de lo que hacemos"
     >
