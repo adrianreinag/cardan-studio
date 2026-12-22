@@ -108,7 +108,7 @@ export default function TerminosPage() {
 
       <h3>11. Qué es</h3>
       <p>
-        Cardan Chatbot es un asistente de WhatsApp para pymes. Atiende a los clientes de tu negocio
+        Cardan Chatbot es un asistente de WhatsApp para negocios. Atiende a los clientes de tu negocio
         en tu número de WhatsApp Business, recoge solicitudes (citas, pedidos, presupuestos) y las
         deja en una bandeja, una aplicación web instalable donde tú las revisas y confirmas. Usa
         inteligencia artificial para entender y redactar los mensajes.

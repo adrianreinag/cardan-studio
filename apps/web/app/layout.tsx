@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Cardan",
   },
   description:
-    "Cardan construye productos de software e IA para pequeñas y medianas empresas.",
+    "Cardan construye productos de software e IA para empresas.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -1,6 +1,6 @@
 export const EMPRESA = {
   marca: "Cardan",
-  descriptor: "Software e IA para pymes",
+  descriptor: "Software e IA para empresas",
   lema: "Hacemos que la IA encaje en tu negocio",
   dominio: "cardan.dev",
   url: "https://cardan.dev",
@@ -18,7 +18,7 @@ export const PRODUCTOS = [
     slug: "chatbot",
     nombre: "Cardan Chatbot",
     resumen:
-      "Un asistente de WhatsApp para pymes que atiende a tus clientes, recoge citas y pedidos, y te deja confirmarlos con un toque.",
+      "Un asistente de WhatsApp para negocios que atiende a tus clientes, recoge citas y pedidos, y te deja confirmarlos con un toque.",
   },
 ] as const;
 

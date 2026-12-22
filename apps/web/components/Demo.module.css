@@ -132,13 +132,16 @@
 .papelTabla td {
   padding: 6px 0 2px;
   border-bottom: 1px solid var(--linea);
+  font-size: 16px;
 }
 
-.papelTabla td,
-.papelTotal .dato {
+/* Lo impreso va en la fuente de la web; lo apuntado a mano, a boli. */
+.papel .dato {
+  padding: 0 6px;
   font-family: var(--fuente-boli), cursive;
   font-size: 34px;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .papelTabla th:first-child {
@@ -150,18 +153,13 @@
   text-align: right;
 }
 
-.papelTotal {
+.papelFirma {
   display: flex;
   align-items: baseline;
   justify-content: flex-end;
   gap: 16px;
   margin: 14px 0 0;
   font-size: 15px;
-}
-
-.papelTotal .dato {
-  padding: 0 6px;
-  font-size: 42px;
 }
 
 /* Audio */
@@ -310,7 +308,7 @@
     padding: 18px 16px;
   }
 
-  .papelTabla td {
+  .papel .dato {
     font-size: 29px;
   }
 }

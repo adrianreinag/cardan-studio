@@ -9,9 +9,9 @@ Lo marcado como **propuesta** es un valor de partida que todavía no se ha valid
 | Elemento | Decisión |
 | --- | --- |
 | Nombre | Cardan. En el logo, siempre en minúscula; en los textos, con mayúscula inicial |
-| Descriptor | Software e IA para pymes |
+| Descriptor | Software e IA para empresas |
 | Lema | Hacemos que la IA encaje en tu negocio |
-| Público | Pymes, a menudo sin equipo técnico |
+| Público | Empresas con equipo y procesos propios (por ejemplo, una distribuidora de 60 empleados), a menudo sin equipo técnico |
 | Criterio general | Claridad antes que ingenio |
 
 ## La idea
@@ -78,7 +78,7 @@ Todas están en `design/logo/final/`.
 
 ## Descriptor
 
-> Software e IA para pymes
+> Software e IA para empresas
 
 Dice qué hacemos. Es soso a propósito.
 
@@ -149,6 +149,8 @@ Contraste medido (el mínimo para texto normal es 4,5):
 
 **No:**
 
+- «Pyme»: una empresa de 60 empleados no se reconoce en la palabra. Decimos «empresa», o «negocio» en el chatbot.
+- Ejemplos de autónomos o de bar en la web general. Que sean de almacén, comercial, compras o administración. El chatbot sí habla de peluquerías, que es por donde empieza.
 - Jerga: «soluciones», «potenciar», «sinergias», «transformación digital».
 - Metáforas mecánicas para explicar el servicio.
 - Clientes, cifras o testimonios que no sean reales.

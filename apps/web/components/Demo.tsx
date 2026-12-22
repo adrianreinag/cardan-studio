@@ -51,56 +51,56 @@ const CASOS: Caso[] = [
     original: (
       <div className={styles.papel}>
         <div className={styles.papelCabecera}>
-          <strong>Suministros Ortega</strong>
-          <span>Albarán</span>
+          <strong>Mobiliario Ortega</strong>
+          <span>Albarán 20418</span>
         </div>
         <table className={styles.papelTabla}>
           <thead>
             <tr>
               <th scope="col">Cant.</th>
               <th scope="col">Artículo</th>
-              <th scope="col">Precio</th>
+              <th scope="col">Revisión</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>6</td>
+              <td>40</td>
+              <td>Silla operativa</td>
               <td>
-                <Dato n={0}>tornillo 4x40</Dato>
+                <Dato n={0}>faltan 2</Dato>
               </td>
-              <td>4,20</td>
             </tr>
             <tr>
-              <td>12</td>
+              <td>20</td>
+              <td>Mesa 160 cm</td>
               <td>
-                <Dato n={1}>silicona blanca</Dato>
+                <Dato n={1}>ok</Dato>
               </td>
-              <td>3,95</td>
             </tr>
             <tr>
-              <td>10</td>
+              <td>20</td>
+              <td>Cajonera</td>
               <td>
-                <Dato n={2}>cinta carrocero</Dato>
+                <Dato n={2}>1 golpeada</Dato>
               </td>
-              <td>2,10</td>
             </tr>
           </tbody>
         </table>
-        <p className={styles.papelTotal}>
-          <span>Total</span>
-          <Dato n={3}>96,30 €</Dato>
+        <p className={styles.papelFirma}>
+          <span>Recibido</span>
+          <Dato n={3}>14/12, Luis</Dato>
         </p>
       </div>
     ),
-    destino: "En tu programa de compras",
+    destino: "En tu programa de almacén",
     filas: [
-      { etiqueta: "6 cajas", valor: "Tornillo 4x40", detalle: "25,20 €" },
-      { etiqueta: "12 uds.", valor: "Silicona blanca", detalle: "47,40 €" },
-      { etiqueta: "10 uds.", valor: "Cinta de carrocero", detalle: "21,00 €" },
-      { etiqueta: "Suma", valor: "Total de las líneas", detalle: "93,60 €" },
+      { etiqueta: "38 de 40", valor: "Silla operativa", detalle: "Faltan 2" },
+      { etiqueta: "20 de 20", valor: "Mesa 160 cm", detalle: "Completo" },
+      { etiqueta: "19 de 20", valor: "Cajonera", detalle: "1 dañada" },
+      { etiqueta: "Recibido", valor: "14 de diciembre, Luis" },
     ],
     aviso:
-      "En el papel pone 96,30 € y las líneas suman 93,60 €. Revísalo antes de pagar.",
+      "La reclamación al proveedor ya está escrita. Revísala y envíala.",
   },
   {
     id: "audio",
@@ -116,26 +116,26 @@ const CASOS: Caso[] = [
               <i key={i} style={{ height: alto }} />
             ))}
           </span>
-          <span>0:48</span>
+          <span>0:19</span>
         </div>
         <blockquote className={styles.audioTexto}>
-          Hola, soy <Dato n={0}>Paco, el de la calle Olmo 14</Dato>. Mira, que{" "}
-          <Dato n={1}>el grifo del baño pequeño gotea</Dato> otra vez. Y ya que
-          vienes, <Dato n={2}>mírame el termo</Dato>, que tarda mucho en
-          calentar. <Dato n={3}>El jueves mejor por la tarde</Dato>, que por la
-          mañana no hay nadie.
+          Salgo ahora de <Dato n={0}>Envases Duero</Dato>. Quieren renovar, pero
+          necesitan precio para{" "}
+          <Dato n={1}>40.000 unidades al mes</Dato>. La que decide es{" "}
+          <Dato n={2}>Marina, la jefa de compras</Dato>. He quedado en mandarle{" "}
+          <Dato n={3}>la oferta antes del jueves</Dato>.
         </blockquote>
       </div>
     ),
-    destino: "En tu agenda de avisos",
+    destino: "En la ficha del cliente",
     filas: [
-      { etiqueta: "Cliente", valor: "Paco, calle Olmo 14" },
-      { etiqueta: "Avería", valor: "Grifo del baño pequeño: gotea" },
-      { etiqueta: "Revisar", valor: "Termo: tarda en calentar" },
-      { etiqueta: "Cuándo", valor: "Jueves por la tarde" },
+      { etiqueta: "Cliente", valor: "Envases Duero, renovación" },
+      { etiqueta: "Volumen", valor: "40.000 unidades al mes" },
+      { etiqueta: "Decide", valor: "Marina, jefa de compras" },
+      { etiqueta: "Tarea", valor: "Enviar oferta", detalle: "Miércoles" },
     ],
     aviso:
-      "Dice que gotea «otra vez». Mira si la reparación anterior sigue en garantía.",
+      "La última oferta era para 25.000 unidades. Hay que recalcular el precio.",
   },
   {
     id: "correo",
@@ -143,28 +143,31 @@ const CASOS: Caso[] = [
     original: (
       <div className={styles.correo}>
         <p className={styles.correoCabecera}>
-          <strong>Toñi, Bar La Esquina</strong>
-          <span>Asunto: pedido</span>
+          <strong>Compras, Grupo Alcor</strong>
+          <span>Asunto: repetir pedido</span>
         </p>
         <p>
-          Buenas, me pones <Dato n={0}>lo de siempre</Dato> pero con{" "}
-          <Dato n={1}>dos cajas más de tónica</Dato>. Y esta semana{" "}
-          <Dato n={2}>quita la cerveza sin</Dato>, que me sobra.
+          Buenos días: necesitamos repetir{" "}
+          <Dato n={0}>el pedido de marzo</Dato>, pero con{" "}
+          <Dato n={1}>200 unidades más de la AX-20</Dato> y{" "}
+          <Dato n={2}>sin la AX-35</Dato>, que ya no la usamos.
         </p>
         <p>
-          Lo necesito <Dato n={3}>antes del viernes</Dato>, que hay partido.
+          La entrega, esta vez,{" "}
+          <Dato n={3}>en la nave de Getafe y antes del día 15</Dato>.
         </p>
-        <p>Gracias guapo</p>
+        <p>Un saludo</p>
       </div>
     ),
-    destino: "En tu lista de pedidos",
+    destino: "En tu programa de pedidos",
     filas: [
-      { etiqueta: "3 cajas", valor: "Refresco de cola", detalle: "Como siempre" },
-      { etiqueta: "4 cajas", valor: "Tónica", detalle: "2 más" },
-      { etiqueta: "0 cajas", valor: "Cerveza sin alcohol", detalle: "Esta semana no" },
-      { etiqueta: "Entrega", valor: "Jueves, como tarde" },
+      { etiqueta: "350 uds.", valor: "AX-28", detalle: "Como en marzo" },
+      { etiqueta: "800 uds.", valor: "AX-20", detalle: "200 más" },
+      { etiqueta: "0 uds.", valor: "AX-35", detalle: "Fuera" },
+      { etiqueta: "Entrega", valor: "Nave de Getafe", detalle: "Antes del 15" },
     ],
-    aviso: "«Lo de siempre» sale de su último pedido. Dale el visto bueno y listo.",
+    aviso:
+      "De la AX-20 quedan 650 en almacén. Faltan 150 para servirlo completo.",
   },
 ];
 

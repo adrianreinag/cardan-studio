@@ -302,6 +302,10 @@ a:hover {
     font-size: 16px;
   }
 
+  .site-nav {
+    gap: 20px;
+  }
+
   .legal__cuerpo table {
     display: block;
     overflow-x: auto;

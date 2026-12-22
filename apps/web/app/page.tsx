@@ -7,7 +7,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   description:
-    "Cardan es un estudio que construye productos de software e IA para pymes y ofrece consultoría. Empezamos por un asistente de WhatsApp para negocios.",
+    "Cardan es un estudio que construye productos de software e IA para empresas y ofrece consultoría. Empezamos por un asistente de WhatsApp para negocios.",
 };
 
 const PASOS = [
@@ -38,12 +38,13 @@ export default function Home() {
     <>
       <section className={`contenedor ${styles.hero}`}>
         <h1 className={styles.titular}>
-          Software e IA que una pyme puede usar el lunes por la mañana.
+          Software e IA que tu empresa puede usar el lunes por la mañana.
         </h1>
         <div className={styles.presentacion}>
           <p>
-            Contestar mensajes, apuntar citas, copiar datos de un papel al
-            ordenador. Montamos herramientas que te quitan ese trabajo de encima.
+            Repasar albaranes, preparar pedidos, contestar a clientes, pasar
+            datos de un sitio a otro. Montamos herramientas que le quitan ese
+            trabajo a tu equipo.
           </p>
           <a className="boton" href={`mailto:${EMPRESA.email}`}>
             Escríbenos
@@ -62,7 +63,7 @@ export default function Home() {
             Lo tuyo será distinto. <span>Lo vemos contigo.</span>
           </h2>
           <p>
-            Los de arriba son ejemplos. Si en tu negocio hay una tarea que se
+            Los de arriba son ejemplos. Si en tu empresa hay una tarea que se
             repite, así trabajamos:
           </p>
         </div>
