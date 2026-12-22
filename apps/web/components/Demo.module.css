@@ -83,6 +83,10 @@
   animation-delay: calc(0.55s + var(--turno) * 0.3s);
 }
 
+.demo[data-espera] :is(.dato, .fila, .aviso) {
+  animation-play-state: paused;
+}
+
 @keyframes subrayar {
   from {
     background-size: 0 100%;

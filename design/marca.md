@@ -175,7 +175,9 @@ Contraste medido (el mínimo para texto normal es 4,5):
 - **Mucho contraste de tamaño:** titulares muy grandes y texto normal, con poco en medio.
 - **Esquinas rectas,** como las de la «n». Solo se redondean las burbujas de chat, que en la realidad lo son.
 - **Un bloque entero en azul** solo si todo él es un enlace, como el del chatbot en la portada.
-- **Una sola animación por página,** y solo si explica algo.
+- **Un solo efecto grande por página,** y que cuente lo que hacemos. El de la portada es el vendaval: albaranes, facturas y correos entran revueltos y quedan en filas, con los datos subrayados. Lo demás se mueve poco o nada.
+- **Nada tapa el texto.** Los papeles vuelan por la derecha; el titular va sobre fondo limpio.
+- **Imágenes propias, no de archivo.** Objetos de trabajo reconocibles (papeles, un móvil), en blanco, grafito, acero y azul. Se renderizan con Blender desde `design/imagenes/`.
 
 ## Cómo se llegó aquí
 
@@ -192,6 +194,8 @@ Contraste medido (el mínimo para texto normal es 4,5):
 | `design/logo/outfit/generar.py` | Dibuja las variantes sobre Outfit |
 | `design/logo/outfit/cerrar.py` | Exporta el logo y escribe `apps/web/components/Logo.tsx` |
 | `design/logo/outfit/descriptor.py` | Añade el descriptor |
+| `design/imagenes/` | Texturas (`texturas.html`) y escenas (`render.py`) de la torre de papeles y el móvil |
+| `apps/web/components/vendaval/` | Efecto 3D de la portada, en WebGL2 sin librerías |
 | `apps/web/app/globals.css` | Colores y tipografía de la web, en variables |
 | `apps/web/lib/site.ts` | Textos del descriptor y del lema |
 

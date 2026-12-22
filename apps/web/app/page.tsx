@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Contacto } from "../components/Contacto";
 import { Demo } from "../components/Demo";
-import { EMPRESA } from "../lib/site";
+import { Portada } from "../components/vendaval/Portada";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -36,29 +37,12 @@ const NOES = [
 export default function Home() {
   return (
     <>
-      <section className={`contenedor ${styles.hero}`}>
-        <h1 className={styles.titular}>
-          Software e IA que tu empresa puede usar el lunes por la mañana.
-        </h1>
-        <div className={styles.presentacion}>
-          <p>
-            Repasar albaranes, preparar pedidos, contestar a clientes, pasar
-            datos de un sitio a otro. Montamos herramientas que le quitan ese
-            trabajo a tu equipo.
-          </p>
-          <a className="boton" href={`mailto:${EMPRESA.email}`}>
-            Escríbenos
-          </a>
-        </div>
-      </section>
+      <Portada />
 
       <Demo />
 
-      <section
-        className={`contenedor ${styles.consultoria}`}
-        aria-labelledby="consultoria"
-      >
-        <div className={styles.consultoriaIntro}>
+      <section className={styles.consultoria} aria-labelledby="consultoria">
+        <div className={`contenedor ${styles.consultoriaTexto}`}>
           <h2 id="consultoria">
             Lo tuyo será distinto. <span>Lo vemos contigo.</span>
           </h2>
@@ -66,15 +50,23 @@ export default function Home() {
             Los de arriba son ejemplos. Si en tu empresa hay una tarea que se
             repite, así trabajamos:
           </p>
+          <ol className={styles.pasos}>
+            {PASOS.map((paso) => (
+              <li key={paso.titulo}>
+                <h3>{paso.titulo}</h3>
+                <p>{paso.texto}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ol className={styles.pasos}>
-          {PASOS.map((paso) => (
-            <li key={paso.titulo}>
-              <h3>{paso.titulo}</h3>
-              <p>{paso.texto}</p>
-            </li>
-          ))}
-        </ol>
+        <Image
+          className={styles.torre}
+          src="/imagenes/torre.webp"
+          width={1220}
+          height={1750}
+          sizes="(min-width: 900px) 48vw, 100vw"
+          alt="Una torre de papeles y carpetas a punto de caerse."
+        />
       </section>
 
       {/* Todo el bloque es un enlace: por eso puede ir en azul. */}
@@ -91,16 +83,14 @@ export default function Home() {
             </span>
             <span className={styles.productoBoton}>Ver cómo funciona</span>
           </span>
-          <span className={styles.chat} aria-hidden="true">
-            <span className={styles.recibido}>
-              Hola! Tenéis hueco para corte y color el sábado?
-            </span>
-            <span className={styles.enviado}>
-              Hola, Marta. El sábado tenemos libre a las 10:00, a las 12:30 y a
-              las 17:00. ¿Cuál te viene mejor?
-            </span>
-            <span className={styles.recibido}>A las 12:30</span>
-          </span>
+          <Image
+            className={styles.movil}
+            src="/imagenes/movil.webp"
+            width={1131}
+            height={1538}
+            sizes="(min-width: 900px) 40vw, 80vw"
+            alt="Un móvil con una conversación: una clienta pide cita a las 23:40 y el asistente se la apunta."
+          />
         </span>
       </Link>
 
