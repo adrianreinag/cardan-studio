@@ -166,6 +166,15 @@ Contraste medido (el mínimo para texto normal es 4,5):
 - Letras gruesas e inclinadas, que parecen de tienda de deportes.
 - Letras cuadradas de dos colores, que parecen de tienda de ordenadores de los 90 o de taller.
 
+### En la web
+
+- **Enseñar antes que contar.** La portada abre con un trabajo resuelto («Te llega así», «Te queda así») y el chatbot, con una conversación. Los ejemplos inventados se presentan como ejemplos.
+- **Bloques de color de lado a lado**, no cajas con borde sobre blanco.
+- **Mucho contraste de tamaño:** titulares muy grandes y texto normal, con poco en medio.
+- **Esquinas rectas,** como las de la «n». Solo se redondean las burbujas de chat, que en la realidad lo son.
+- **Un bloque entero en azul** solo si todo él es un enlace, como el del chatbot en la portada.
+- **Una sola animación por página,** y solo si explica algo.
+
 ## Cómo se llegó aquí
 
 1. **Primera tanda, 24 bocetos hechos con Codex.** Solo gustó de verdad C8: «cardan» en letras geométricas, de un color y con el hombro de la «n» cortado.
