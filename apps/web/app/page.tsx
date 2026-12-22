@@ -1,96 +1,124 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EMPRESA, PRODUCTOS } from "../lib/site";
+import { Contacto } from "../components/Contacto";
+import { Demo } from "../components/Demo";
+import { EMPRESA } from "../lib/site";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   description:
-    "Cardan es un estudio que construye productos de software e IA para pymes y ofrece consultoría. Empezamos por un asistente de WhatsApp para negocios.",
+    "Cardan es un estudio que construye productos de software e IA para empresas y ofrece consultoría. Empezamos por un asistente de WhatsApp para negocios.",
 };
+
+const PASOS = [
+  {
+    titulo: "Nos cuentas qué te quita tiempo",
+    texto:
+      "Una conversación corta y sin compromiso. Enséñanos el papel, la hoja de cálculo o los mensajes, tal como están.",
+  },
+  {
+    titulo: "Te decimos si merece la pena",
+    texto: "Y si no la merece, también. Ahí se acaba y no te cuesta nada.",
+  },
+  {
+    titulo: "Te damos un precio antes de empezar",
+    texto:
+      "Qué vamos a hacer, con qué herramientas y cuánto cuesta. Si te encaja, nos ponemos.",
+  },
+] as const;
+
+const NOES = [
+  "Si lo haces dos veces al mes, sigue haciéndolo a mano.",
+  "Si tu programa ya lo hace, te enseñamos dónde está el botón.",
+  "Si un fallo sale caro y nadie va a revisarlo, mejor que lo haga una persona.",
+] as const;
 
 export default function Home() {
   return (
     <>
-      <section className={styles.hero}>
-        <div className="contenedor">
-          <h1 className={styles.titular}>
-            Software e IA que una pyme puede usar el lunes por la mañana.
-          </h1>
-          <p className={styles.entradilla}>
-            Contestar mensajes, apuntar citas, copiar datos de un papel al
-            ordenador. Montamos herramientas que te quitan ese trabajo de encima
-            y te decimos cuándo no merece la pena.
+      <section className={`contenedor ${styles.hero}`}>
+        <h1 className={styles.titular}>
+          Software e IA que tu empresa puede usar el lunes por la mañana.
+        </h1>
+        <div className={styles.presentacion}>
+          <p>
+            Repasar albaranes, preparar pedidos, contestar a clientes, pasar
+            datos de un sitio a otro. Montamos herramientas que le quitan ese
+            trabajo a tu equipo.
           </p>
-          <div className={styles.acciones}>
-            <a className="boton" href={`mailto:${EMPRESA.email}`}>
-              Escríbenos
-            </a>
-            <Link className="boton boton--secundario" href="/chatbot">
-              Ver Cardan Chatbot
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className={`contenedor ${styles.seccion}`}
-        aria-labelledby="productos"
-      >
-        <h2 id="productos" className={styles.h2}>
-          Productos
-        </h2>
-        <ul className={styles.productos}>
-          {PRODUCTOS.map((producto) => (
-            <li key={producto.slug}>
-              <Link href={`/${producto.slug}`} className={styles.producto}>
-                <span className={styles.productoNombre}>{producto.nombre}</span>
-                <span className={styles.productoResumen}>
-                  {producto.resumen}
-                </span>
-                <span className={styles.productoEnlace}>Conocer el producto</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className={styles.nota}>Iremos sumando más productos.</p>
-      </section>
-
-      <section
-        className={`contenedor ${styles.seccion}`}
-        aria-labelledby="consultoria"
-      >
-        <div className={styles.dosColumnas}>
-          <h2 id="consultoria" className={styles.h2}>
-            Consultoría
-          </h2>
-          <div className={styles.texto}>
-            <p>
-              Si tu negocio tiene una tarea repetitiva, un proceso en papel o
-              una duda sobre qué puede hacer la IA por ti, lo revisamos juntos.
-            </p>
-            <p>
-              Empezamos con una conversación corta, sin compromiso. Si tiene
-              sentido, te proponemos qué hacer, con qué herramientas y cuánto
-              cuesta antes de empezar.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className={`contenedor ${styles.seccion}`}
-        aria-labelledby="contacto"
-      >
-        <div className={styles.contacto}>
-          <h2 id="contacto" className={styles.h2}>
-            Cuéntanos qué necesitas
-          </h2>
-          <p>Te respondemos nosotros, por correo y en español.</p>
           <a className="boton" href={`mailto:${EMPRESA.email}`}>
-            {EMPRESA.email}
+            Escríbenos
           </a>
         </div>
       </section>
+
+      <Demo />
+
+      <section
+        className={`contenedor ${styles.consultoria}`}
+        aria-labelledby="consultoria"
+      >
+        <div className={styles.consultoriaIntro}>
+          <h2 id="consultoria">
+            Lo tuyo será distinto. <span>Lo vemos contigo.</span>
+          </h2>
+          <p>
+            Los de arriba son ejemplos. Si en tu empresa hay una tarea que se
+            repite, así trabajamos:
+          </p>
+        </div>
+        <ol className={styles.pasos}>
+          {PASOS.map((paso) => (
+            <li key={paso.titulo}>
+              <h3>{paso.titulo}</h3>
+              <p>{paso.texto}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Todo el bloque es un enlace: por eso puede ir en azul. */}
+      <Link href="/chatbot" className={styles.producto}>
+        <span className={`contenedor ${styles.productoFila}`}>
+          <span className={styles.productoTexto}>
+            <span className={styles.productoNombre}>Cardan Chatbot</span>
+            <span className={styles.productoTitular}>
+              Tu WhatsApp contesta aunque estés cerrado
+            </span>
+            <span className={styles.productoResumen}>
+              Atiende a tus clientes, recoge citas y pedidos, y tú los confirmas
+              con un toque. 19,99 € al mes, sin permanencia.
+            </span>
+            <span className={styles.productoBoton}>Ver cómo funciona</span>
+          </span>
+          <span className={styles.chat} aria-hidden="true">
+            <span className={styles.recibido}>
+              Hola! Tenéis hueco para corte y color el sábado?
+            </span>
+            <span className={styles.enviado}>
+              Hola, Marta. El sábado tenemos libre a las 10:00, a las 12:30 y a
+              las 17:00. ¿Cuál te viene mejor?
+            </span>
+            <span className={styles.recibido}>A las 12:30</span>
+          </span>
+        </span>
+      </Link>
+
+      <section className={styles.noes} aria-labelledby="noes">
+        <div className="contenedor">
+          <h2 id="noes">Cuándo te diremos que no</h2>
+          <ul>
+            {NOES.map((no) => (
+              <li key={no}>{no}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Contacto
+        titulo="Cuéntanos qué tarea te gustaría dejar de hacer"
+        texto="Te respondemos nosotros, por correo y en español."
+      />
     </>
   );
 }

@@ -1,0 +1,37 @@
+.contacto {
+  padding: clamp(72px, 9vw, 136px) 0 clamp(56px, 7vw, 104px);
+  background: var(--tinta);
+  color: #fff;
+  --foco: var(--acento-claro);
+}
+
+.contacto h2 {
+  max-width: 22ch;
+  margin: 0 0 16px;
+  font-size: var(--t-seccion);
+}
+
+.contacto p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--tinta-inversa);
+  font-size: 19px;
+}
+
+.correo {
+  display: inline-block;
+  margin-top: clamp(32px, 5vw, 72px);
+  color: #fff;
+  font-size: clamp(32px, 10.6vw, 158px);
+  font-stretch: 110%;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-decoration-color: var(--acento-claro);
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.14em;
+}
+
+.correo:hover {
+  color: var(--acento-claro);
+}

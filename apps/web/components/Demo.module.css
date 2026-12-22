@@ -1,0 +1,322 @@
+.demo {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Los botones van después en el código, pero se ven encima del panel. */
+.selector {
+  order: -1;
+  display: flex;
+  width: 100%;
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 var(--margen);
+}
+
+.selector button {
+  min-height: 56px;
+  padding: 0 28px;
+  border: 0;
+  background: none;
+  color: var(--acento);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.selector button:hover {
+  background: var(--acento-fondo);
+}
+
+.selector button[aria-selected="true"] {
+  background: var(--acento);
+  color: #fff;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.llega,
+.queda {
+  display: flex;
+  flex-direction: column;
+  padding: 40px var(--margen) 48px;
+}
+
+.llega {
+  background: var(--acero);
+}
+
+.queda {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.rotulo {
+  margin: 0 0 32px;
+  font-size: clamp(32px, 4.2vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.original {
+  flex: 1;
+  display: grid;
+  align-items: center;
+}
+
+/* Lo que se subraya a la izquierda aparece a la derecha */
+
+.dato {
+  color: inherit;
+  background: linear-gradient(var(--marcador), var(--marcador)) no-repeat 0 0 /
+    100% 100%;
+  animation: subrayar 0.35s ease-out both;
+  animation-delay: calc(0.4s + var(--turno) * 0.3s);
+}
+
+.fila,
+.aviso {
+  animation: aparecer 0.35s ease-out both;
+  animation-delay: calc(0.55s + var(--turno) * 0.3s);
+}
+
+@keyframes subrayar {
+  from {
+    background-size: 0 100%;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+/* Albarán */
+
+.papel {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 24px 24px 20px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(28 43 51 / 0.2), 0 18px 30px -18px rgb(28 43 51 / 0.4);
+  transform: rotate(-2.5deg);
+}
+
+.papelCabecera {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--tinta);
+  font-size: 15px;
+}
+
+.papelTabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.papelTabla th {
+  padding: 8px 0 4px;
+  color: var(--tinta-tenue);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.papelTabla td {
+  padding: 6px 0 2px;
+  border-bottom: 1px solid var(--linea);
+  font-size: 16px;
+}
+
+/* Lo impreso va en la fuente de la web; lo apuntado a mano, a boli. */
+.papel .dato {
+  padding: 0 6px;
+  font-family: var(--fuente-boli), cursive;
+  font-size: 34px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.papelTabla th:first-child {
+  width: 18%;
+}
+
+.papelTabla th:last-child,
+.papelTabla td:last-child {
+  text-align: right;
+}
+
+.papelFirma {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 16px;
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+
+/* Audio */
+
+.audio {
+  max-width: 520px;
+}
+
+.audioPista {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  font-size: 15px;
+}
+
+.onda {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  overflow: hidden;
+}
+
+.onda i {
+  width: 3px;
+  background: var(--tinta-tenue);
+}
+
+.audioTexto {
+  margin: 24px 0 0;
+  font-size: clamp(19px, 1.6vw, 23px);
+  line-height: 1.5;
+}
+
+/* Correo */
+
+.correo {
+  max-width: 520px;
+  padding: 24px 28px;
+  background: #fff;
+  font-size: 19px;
+}
+
+.correo p {
+  margin: 0 0 14px;
+}
+
+.correo p:last-child {
+  margin: 0;
+}
+
+.correo .correoCabecera {
+  display: grid;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--linea);
+  font-size: 16px;
+}
+
+.correoCabecera span {
+  color: var(--tinta-tenue);
+}
+
+/* Resultado */
+
+.resultado {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.destino {
+  margin: 0 0 12px;
+  color: var(--tinta-inversa);
+}
+
+.filas {
+  margin: 0;
+  border-top: 1px solid var(--linea-inversa);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linea-inversa);
+}
+
+.fila dt {
+  color: var(--tinta-inversa);
+  font-size: 16px;
+}
+
+.fila dd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin: 0;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.aviso {
+  margin: 24px 0 0;
+  padding: 16px 20px;
+  background: #fff;
+  color: var(--tinta);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+@media (min-width: 900px) {
+  .panel {
+    grid-template-columns: 1fr 1fr;
+    min-height: 620px;
+  }
+
+  /* El fondo llega al borde de la ventana; el contenido, a la retícula. */
+  .llega {
+    padding-left: var(--borde);
+    padding-right: 56px;
+  }
+
+  .queda {
+    padding-left: 56px;
+    padding-right: var(--borde);
+  }
+}
+
+@media (max-width: 480px) {
+  .selector button {
+    flex: 1;
+    padding: 0 6px;
+  }
+
+  .papel {
+    padding: 18px 16px;
+  }
+
+  .papel .dato {
+    font-size: 29px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dato,
+  .fila,
+  .aviso {
+    animation: none;
+  }
+}

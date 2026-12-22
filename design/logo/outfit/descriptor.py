@@ -5,7 +5,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from generar import OUT
-FIN = OUT.parent/"final"; TXT = "Software e IA para pymes"; TTF = sys.argv[2]
+FIN = OUT.parent/"final"; TXT = "Software e IA para empresas"; TTF = sys.argv[2]
 f = TTFont(TTF); gs = f.getGlyphSet(); hf = hb.Font(hb.Face(hb.Blob.from_file_path(TTF)))
 b = hb.Buffer(); b.add_str(TXT); b.guess_segment_properties(); hb.shape(hf, b)
 ancho = sum(p.x_advance for p in b.glyph_positions)

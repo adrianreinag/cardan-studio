@@ -1,350 +1,298 @@
-.hero {
+/* Noche: escribe la clienta. Mañana: confirma Lola. */
+
+.noche {
+  padding: clamp(48px, 6vw, 96px) 0 clamp(56px, 7vw, 112px);
+  background: var(--tinta);
+  color: #fff;
+  --foco: var(--acento-claro);
+}
+
+.manana {
+  padding: var(--aire) 0;
+  background: var(--acero);
+}
+
+.nocheFila,
+.mananaFila {
   display: grid;
-  gap: 48px;
+  gap: 56px 80px;
   align-items: center;
-  padding-top: 72px;
-  grid-template-columns: 1fr;
 }
 
 .titular {
-  margin: 0 0 20px;
-  font-size: clamp(32px, 6vw, 54px);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
+  margin: 0 0 28px;
+  font-size: clamp(36px, 4.9vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 .entradilla {
-  max-width: 50ch;
-  margin: 0 0 28px;
-  font-size: 19px;
-  color: var(--tinta-suave);
+  max-width: 48ch;
+  margin: 0 0 32px;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.5;
 }
 
-.acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.noche .entradilla,
+.precioLinea {
+  color: var(--tinta-inversa);
+}
+
+.manana .entradilla {
+  margin: 0;
+  color: var(--tinta-suave);
 }
 
 .precioLinea {
   margin: 20px 0 0;
-  font-size: 15px;
-  color: var(--tinta-tenue);
+  font-size: 16px;
 }
 
-/* Maqueta de conversación */
-
-.telefono {
-  width: 100%;
-  max-width: 360px;
-  margin: 0 auto;
-  border: 1px solid var(--linea);
-  border-radius: 28px;
-  background: var(--fondo-alto);
-  box-shadow: 0 24px 48px -28px rgba(22, 24, 29, 0.35);
-  overflow: hidden;
-}
-
-.telefonoCabecera {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--linea);
-  font-size: 15px;
-  line-height: 1.3;
-}
-
-.telefonoCabecera small {
-  display: block;
-  color: var(--tinta-tenue);
-  font-size: 13px;
-}
-
-.avatar {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--tinta);
-  color: var(--fondo);
-  font-family: var(--fuente-titulos);
-  font-weight: 700;
-}
+/* Conversación */
 
 .chat {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 18px 14px;
-  background: var(--fondo);
-}
-
-.burbuja {
-  position: relative;
-  max-width: 82%;
-  margin: 0;
-  padding: 9px 12px 20px;
-  border-radius: 14px;
-  font-size: 15px;
+  gap: 12px;
+  font-size: 18px;
   line-height: 1.4;
 }
 
-.burbuja time {
-  position: absolute;
-  right: 10px;
-  bottom: 4px;
-  font-size: 11px;
-  color: var(--tinta-tenue);
+.chat p {
+  margin: 0;
+}
+
+.chat .chatNombre {
+  margin-bottom: 8px;
+  color: var(--tinta-inversa);
+  font-size: 16px;
+}
+
+.chatNombre strong {
+  display: block;
+  color: #fff;
+  font-size: 19px;
+}
+
+.cliente,
+.asistente {
+  max-width: 86%;
+  padding: 12px 16px;
 }
 
 .cliente {
   align-self: flex-start;
-  background: var(--fondo-alto);
-  border: 1px solid var(--linea);
-  border-bottom-left-radius: 4px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--linea-inversa);
 }
 
 .asistente {
   align-self: flex-end;
-  background: var(--acento-fondo);
-  border-bottom-right-radius: 4px;
-}
-
-.aviso {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0 14px 16px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--tinta);
-  color: var(--fondo);
-  font-size: 14px;
-  line-height: 1.35;
-}
-
-.aviso strong {
-  display: block;
-}
-
-.aceptar {
-  flex: none;
-  padding: 7px 14px;
-  border-radius: 999px;
+  border-radius: 18px 18px 4px 18px;
   background: #fff;
-  color: var(--acento-fuerte);
-  font-weight: 700;
+  color: var(--tinta);
+}
+
+.chat time {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  text-align: right;
+}
+
+.cliente time {
+  color: var(--tinta-inversa);
+}
+
+.asistente time {
+  color: var(--tinta-tenue);
 }
 
 /* Secciones */
 
 .seccion {
-  padding-top: 96px;
+  padding-top: var(--aire);
+  padding-bottom: var(--aire);
 }
 
 .h2 {
-  margin: 0 0 24px;
-  font-size: 30px;
-}
-
-.texto {
-  max-width: 60ch;
-  color: var(--tinta-suave);
-}
-
-.texto p,
-p.texto {
-  margin: 0 0 16px;
+  margin: 0 0 clamp(28px, 3.5vw, 52px);
+  font-size: var(--t-seccion);
 }
 
 .pasos {
   display: grid;
-  gap: 16px;
+  gap: 36px 56px;
   margin: 0;
   padding: 0;
   list-style: none;
-  grid-template-columns: 1fr;
+  counter-reset: paso;
 }
 
-.paso {
-  padding: 24px;
-  border: 1px solid var(--linea);
-  border-radius: var(--radio);
-  background: var(--fondo-alto);
+.pasos li {
+  counter-increment: paso;
 }
 
-.paso h3 {
-  margin: 12px 0 8px;
-  font-size: 21px;
+.pasos li::before {
+  content: counter(paso);
+  display: block;
+  margin-bottom: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--tinta);
+  font-size: 28px;
+  font-stretch: 110%;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
-.paso p {
+.pasos h3 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 1.9vw, 27px);
+}
+
+.pasos p {
+  max-width: 44ch;
   margin: 0;
   color: var(--tinta-suave);
-}
-
-.numero {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--acento);
-  color: #fff;
-  font-weight: 700;
-  font-size: 15px;
 }
 
 .mando {
-  padding: 40px 32px;
-  border-radius: var(--radio);
-  background: var(--acento-fondo);
-}
-
-.mando .texto {
-  color: var(--tinta);
-}
-
-.sectores {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sectores li {
-  padding: 8px 16px;
-  border: 1px solid var(--linea);
-  border-radius: 999px;
-  background: var(--fondo-alto);
-  font-size: 15px;
+  max-width: 40ch;
+  margin: clamp(48px, 6vw, 88px) 0 0;
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .precio {
-  max-width: 520px;
-  padding: 36px 32px;
-  border: 2px solid var(--tinta);
-  border-radius: var(--radio);
-  background: var(--fondo-alto);
+  padding: var(--aire) 0;
+  background: var(--acero);
+}
+
+.precioFila {
+  display: grid;
+  gap: 32px 80px;
+  align-items: end;
+}
+
+.precio .h2 {
+  margin-bottom: 16px;
 }
 
 .importe {
-  margin: 0 0 16px;
-  font-family: var(--fuente-titulos);
-  font-size: 56px;
-  font-weight: 600;
-  line-height: 1;
+  margin: 0;
+  font-size: clamp(76px, 13vw, 200px);
+  font-stretch: 110%;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
 }
 
 .importe span {
-  font-family: var(--fuente-texto);
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--tinta-suave);
+  display: inline-block;
+  font-size: clamp(20px, 2vw, 30px);
+  letter-spacing: -0.01em;
 }
 
 .incluye {
   margin: 0;
-  padding-left: 20px;
+  padding: 0;
+  list-style: none;
+  font-size: 19px;
+}
+
+.incluye li {
+  padding: 14px 0;
+  border-top: 1px solid var(--tinta-tenue);
+}
+
+.sectores {
+  max-width: 36em;
+  margin: 0;
   color: var(--tinta-suave);
+  font-size: clamp(20px, 1.9vw, 27px);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-.incluye li + li {
-  margin-top: 6px;
-}
+/* Preguntas */
 
-.faq {
-  max-width: var(--ancho-lectura);
-  border-top: 1px solid var(--linea);
+.dudas {
+  display: grid;
+  gap: 0 80px;
+  padding-bottom: var(--aire);
 }
 
 .pregunta {
+  border-top: 1px solid var(--linea);
+}
+
+.pregunta:last-child {
   border-bottom: 1px solid var(--linea);
 }
 
 .pregunta summary {
-  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  color: var(--acento);
+  font-size: 20px;
   font-weight: 600;
+  line-height: 1.3;
+  list-style: none;
   cursor: pointer;
 }
 
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+
+.pregunta summary:hover {
+  color: var(--acento-fuerte);
+}
+
+.pregunta summary::after {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+
+.pregunta[open] summary::after {
+  background-size:
+    100% 2px,
+    2px 0;
+}
+
 .pregunta p {
-  margin: 0 0 18px;
+  max-width: 60ch;
+  margin: 0 0 26px;
   color: var(--tinta-suave);
 }
 
-.final {
-  padding: 48px 32px;
-  border-radius: var(--radio);
-  background: var(--tinta);
-  color: var(--fondo);
-}
-
-.final :global(.boton) {
-  --foco: var(--acento-claro);
-}
-
-.final .h2 {
-  max-width: 24ch;
-  margin-bottom: 12px;
-}
-
-.final p {
-  max-width: 50ch;
-  margin: 0 0 24px;
-  color: #c3ced3;
-}
-
-.final :global(.boton) {
-  background: var(--fondo);
-  color: var(--tinta);
-}
-
-.final :global(.boton):hover {
-  background: #fff;
-  color: var(--tinta);
-}
-
 @media (min-width: 900px) {
-  .hero {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 64px;
-    padding-top: 96px;
+  .nocheFila {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .mananaFila {
+    grid-template-columns: 1fr 1fr;
   }
 
   .pasos {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .mando {
-    padding: 56px 56px;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero {
-    padding-top: 48px;
+  .precioFila {
+    grid-template-columns: 8fr 4fr;
   }
 
-  .seccion {
-    padding-top: 64px;
-  }
-
-  .entradilla {
-    font-size: 17px;
-  }
-
-  .mando,
-  .final {
-    padding: 32px 20px;
-  }
-
-  .precio {
-    padding: 28px 20px;
+  .dudas {
+    grid-template-columns: 5fr 7fr;
   }
 }
