@@ -273,12 +273,6 @@ p.texto {
   cursor: pointer;
 }
 
-.pregunta summary:focus-visible,
-.sectores a:focus-visible {
-  outline: 3px solid var(--acento);
-  outline-offset: 2px;
-}
-
 .pregunta p {
   margin: 0 0 18px;
   color: var(--tinta-suave);
@@ -291,6 +285,10 @@ p.texto {
   color: var(--fondo);
 }
 
+.final :global(.boton) {
+  --foco: var(--acento-claro);
+}
+
 .final .h2 {
   max-width: 24ch;
   margin-bottom: 12px;
@@ -299,15 +297,15 @@ p.texto {
 .final p {
   max-width: 50ch;
   margin: 0 0 24px;
-  color: #d8d5cd;
+  color: #c3ced3;
 }
 
-.final .boton {
+.final :global(.boton) {
   background: var(--fondo);
   color: var(--tinta);
 }
 
-.final .boton:hover {
+.final :global(.boton):hover {
   background: #fff;
   color: var(--tinta);
 }
@@ -348,9 +346,5 @@ p.texto {
 
   .precio {
     padding: 28px 20px;
-  }
-
-  .final .boton {
-    white-space: normal;
   }
 }

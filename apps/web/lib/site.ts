@@ -1,5 +1,7 @@
 export const EMPRESA = {
   marca: "Cardan",
+  descriptor: "Software e IA para pymes",
+  lema: "Hacemos que la IA encaje en tu negocio",
   dominio: "cardan.dev",
   url: "https://cardan.dev",
   razonSocial: "CRISOPA SOFTWARE, SLU",

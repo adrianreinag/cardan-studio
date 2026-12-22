@@ -1,21 +1,24 @@
 :root {
-  --tinta: #16181d;
-  --tinta-suave: #4a4f5a;
-  --tinta-tenue: #7b808b;
-  --fondo: #faf8f4;
+  --tinta: #1c2b33;
+  --tinta-suave: #43545d;
+  --tinta-tenue: #566770;
+  --fondo: #ffffff;
   --fondo-alto: #ffffff;
-  --linea: #e4e0d8;
-  --acento: #1f6f5c;
-  --acento-fuerte: #154d40;
-  --acento-fondo: #e3efe9;
+  --acero: #e9edef;
+  --linea: #cfd7db;
+  --acento: #1238a8;
+  --acento-fuerte: #0c2878;
+  --acento-fondo: #e4eaf8;
+  --acento-claro: #7f9bff;
+  --foco: var(--acento);
+  --logo-letras: #1c2b33;
+  --logo-eje: #1238a8;
 
-  --fuente-texto: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  --fuente-titulos: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
-    serif;
+  --fuente-texto: var(--fuente-archivo), Arial, sans-serif;
+  --fuente-titulos: var(--fuente-texto);
 
-  --radio: 14px;
-  --ancho: 1080px;
+  --radio: 4px;
+  --ancho: 1160px;
   --ancho-lectura: 720px;
 }
 
@@ -49,9 +52,16 @@ h1,
 h2,
 h3 {
   font-family: var(--fuente-titulos);
-  font-weight: 600;
+  font-weight: 500;
+  font-stretch: 110%;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
 }
 
 a {
@@ -76,7 +86,7 @@ a:hover {
   align-items: center;
   gap: 8px;
   padding: 12px 22px;
-  border-radius: 999px;
+  border-radius: var(--radio);
   background: var(--acento);
   color: #fff;
   font-weight: 600;
@@ -92,7 +102,7 @@ a:hover {
 .boton--secundario {
   background: transparent;
   color: var(--tinta);
-  border: 1px solid var(--linea);
+  border: 1px solid var(--tinta-tenue);
 }
 
 .boton--secundario:hover {
@@ -115,19 +125,15 @@ a:hover {
 }
 
 .marca {
-  font-family: var(--fuente-titulos);
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--tinta);
-  text-decoration: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
-.marca:hover {
-  color: var(--tinta);
-}
-
-.marca__punto {
-  color: var(--acento);
+.marca__logo {
+  display: block;
+  width: auto;
+  height: 28px;
 }
 
 .site-nav {
@@ -136,6 +142,9 @@ a:hover {
 }
 
 .site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--tinta-suave);
   text-decoration: none;
   font-weight: 500;
@@ -149,10 +158,24 @@ a:hover {
 
 .site-footer {
   margin-top: 96px;
-  border-top: 1px solid var(--linea);
-  padding: 32px 0 40px;
-  font-size: 14px;
-  color: var(--tinta-tenue);
+  padding: 56px 0 48px;
+  background: var(--tinta);
+  color: #c3ced3;
+  font-size: 15px;
+  --logo-letras: #ffffff;
+  --logo-eje: var(--acento-claro);
+  --foco: var(--acento-claro);
+}
+
+.site-footer__marca {
+  flex-basis: 100%;
+  margin-bottom: 16px;
+}
+
+.site-footer__marca p {
+  margin: 14px 0 0;
+  color: #ffffff;
+  font-size: 20px;
 }
 
 .site-footer__fila {
@@ -168,7 +191,11 @@ a:hover {
 
 .site-footer__titular a,
 .site-footer__legal a {
-  color: var(--tinta-suave);
+  color: #c3ced3;
+}
+
+.site-footer a:hover {
+  color: #ffffff;
 }
 
 .site-footer__legal {

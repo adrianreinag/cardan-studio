@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Archivo } from "next/font/google";
 import Link from "next/link";
+import { Logo } from "../components/Logo";
 import { EMPRESA, ENLACES_LEGALES } from "../lib/site";
 import "./globals.css";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--fuente-archivo",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(EMPRESA.url),
   title: {
-    default: "Cardan: software y consultoría para pymes",
+    default: `${EMPRESA.marca}: ${EMPRESA.descriptor}`,
     template: "%s | Cardan",
   },
   description:
@@ -16,12 +24,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" className={archivo.variable}>
       <body>
         <header className="site-header">
           <div className="contenedor site-header__fila">
             <Link href="/" className="marca">
-              cardan<span className="marca__punto">.</span>
+              <Logo className="marca__logo" />
             </Link>
             <nav aria-label="Principal" className="site-nav">
               <Link href="/chatbot">Chatbot</Link>
@@ -34,6 +42,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
         <footer className="site-footer">
           <div className="contenedor site-footer__fila">
+            <div className="site-footer__marca">
+              <Logo className="marca__logo" />
+              <p>{EMPRESA.lema}</p>
+            </div>
             <p className="site-footer__titular">
               Cardan es una marca de {EMPRESA.razonSocial} (NIF {EMPRESA.nif}).
               <br />

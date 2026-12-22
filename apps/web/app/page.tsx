@@ -11,22 +11,24 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <section className={`contenedor ${styles.hero}`}>
-        <h1 className={styles.titular}>
-          Software e IA que una pyme puede usar el lunes por la mañana.
-        </h1>
-        <p className={styles.entradilla}>
-          Somos un estudio pequeño. Construimos productos para negocios que no
-          tienen un equipo técnico y les ayudamos a decidir qué automatizar y
-          qué no.
-        </p>
-        <div className={styles.acciones}>
-          <a className="boton" href={`mailto:${EMPRESA.email}`}>
-            Escríbenos
-          </a>
-          <Link className="boton boton--secundario" href="/chatbot">
-            Ver Cardan Chatbot
-          </Link>
+      <section className={styles.hero}>
+        <div className="contenedor">
+          <h1 className={styles.titular}>
+            Software e IA que una pyme puede usar el lunes por la mañana.
+          </h1>
+          <p className={styles.entradilla}>
+            Contestar mensajes, apuntar citas, copiar datos de un papel al
+            ordenador. Montamos herramientas que te quitan ese trabajo de encima
+            y te decimos cuándo no merece la pena.
+          </p>
+          <div className={styles.acciones}>
+            <a className="boton" href={`mailto:${EMPRESA.email}`}>
+              Escríbenos
+            </a>
+            <Link className="boton boton--secundario" href="/chatbot">
+              Ver Cardan Chatbot
+            </Link>
+          </div>
         </div>
       </section>
 
